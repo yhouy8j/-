@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>.attheme Generator</title>
+<meta name="claude:search" content="Генератор файлов тем для Telegram. Вставляешь текстовый код темы, задаёшь название, и страница собирает файл .attheme, которым можно поделиться в Telegram. Тёмный и светлый вид. Похоже на Telegram Theme Builder.">
+<style>
+:root {
+  --bg-color: #f3f3f8;
+  --card-bg: #ffffff;
+  --border-color: #d9d9e6;
+  --accent: #8a2be2;
+  --accent-hover: #9d4edd;
+  --tg-blue: #2481cc;
+  --tg-blue-hover: #2c95ea;
+  --success: #00a859;
+  --on-success: #ffffff;
+  --text-main: #1a1a24;
+  --text-muted: #6a6a80;
+  --code-text: #2a2a38;
+  --error: #d32f2f;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --badge-bg: rgba(138, 43, 226, 0.12);
+  --badge-text: #7a1fd0;
+  --badge-border: rgba(138, 43, 226, 0.35);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-color: #0d0d11;
+    --card-bg: #16161d;
+    --border-color: #2a2a38;
+    --success: #00e676;
+    --on-success: #0d0d11;
+    --text-main: #f0f0f5;
+    --text-muted: #88889b;
+    --code-text: #d4d4dc;
+    --error: #ff5252;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    --badge-bg: rgba(138, 43, 226, 0.2);
+    --badge-text: #c77dff;
+    --badge-border: rgba(138, 43, 226, 0.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg-color: #0d0d11;
+  --card-bg: #16161d;
+  --border-color: #2a2a38;
+  --success: #00e676;
+  --on-success: #0d0d11;
+  --text-main: #f0f0f5;
+  --text-muted: #88889b;
+  --code-text: #d4d4dc;
+  --error: #ff5252;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --badge-bg: rgba(138, 43, 226, 0.2);
+  --badge-text: #c77dff;
+  --badge-border: rgba(138, 43, 226, 0.4);
+  color-scheme: dark;
+}
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); background: var(--bg-color); }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.container {
+  width: 100%;
+  max-width: 500px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+.header h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; color: var(--text-main); }
+.badge {
+  font-size: 12px;
+  font-family: monospace;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--badge-border);
+}
+.name-row { display: flex; gap: 10px; margin-bottom: 14px; }
+.name-input-wrapper { position: relative; flex: 1; display: flex; align-items: center; }
+input[type="text"] {
+  width: 100%;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 12px 85px 12px 14px;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input[type="text"]:focus { border-color: var(--accent); }
+.ext-label {
+  position: absolute;
+  right: 12px;
+  color: var(--text-muted);
+  font-family: monospace;
+  font-size: 13px;
+  pointer-events: none;
+}
+.check-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.check-btn:hover { background: var(--accent-hover); }
+.check-btn:active { transform: scale(0.95); }
+.check-btn.ready { background: var(--success); color: var(--on-success); }
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.toolbar span { font-size: 12px; color: var(--text-muted); }
+.tool-actions { display: flex; gap: 8px; }
+.mini-btn {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.mini-btn:hover { color: var(--text-main); border-color: var(--text-muted); }
+textarea {
+  width: 100%;
+  height: 240px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--code-text);
+  padding: 12px;
+  border-radius: 10px;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  resize: vertical;
+  outline: none;
+  margin-bottom: 16px;
+  transition: border-color 0.2s;
+}
+textarea:focus { border-color: var(--accent); }
+.share-btn {
+  width: 100%;
+  background: var(--tg-blue);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.share-btn.active { opacity: 1; pointer-events: auto; box-shadow: 0 4px 15px rgba(36, 129, 204, 0.4); }
+.share-btn.active:hover { background: var(--tg-blue-hover); }
+.share-btn.active:active { transform: scale(0.98); }
+.status-text { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 12px; min-height: 18px; }
+.status-text.error { color: var(--error); }
+.status-text.ok { color: var(--success); }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>TG Theme Builder</h1>
+    <span class="badge">.attheme</span>
+  </div>
+
+  <div class="name-row">
+    <div class="name-input-wrapper">
+      <input type="text" id="themeName" placeholder="Название темы" autocomplete="off">
+      <span class="ext-label">.attheme</span>
+    </div>
+    <button class="check-btn" id="confirmBtn" title="Собрать файл">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <span>Код темы:</span>
+    <div class="tool-actions">
+      <button class="mini-btn" id="pasteBtn">Вставить</button>
+      <button class="mini-btn" id="clearBtn">Очистить</button>
+    </div>
+  </div>
+
+  <textarea id="themeCode" placeholder="Вставь сюда текстовый код темы…"></textarea>
+
+  <button class="share-btn" id="shareBtn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+    </svg>
+    Поделиться в Telegram
+  </button>
+
+  <div class="status-text" id="statusText">Вставь текст и нажми галочку</div>
+</div>
+
+<script>
+  const themeNameInput = document.getElementById('themeName');
+  const themeCodeInput = document.getElementById('themeCode');
+  const confirmBtn = document.getElementById('confirmBtn');
+  const shareBtn = document.getElementById('shareBtn');
+  const pasteBtn = document.getElementById('pasteBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const statusText = document.getElementById('statusText');
+
+  function cleanTheme(raw) {
+    return raw.trim()
+      .replace(/^[^\n=]*\.attheme[ \t]*\r?\n/i, '')
+      .replace(/(#[0-9a-fA-F]{6,8})\.\s*$/, '$1')
+      .trim();
+  }
+
+  let generatedFile = null;
+
+  function setStatus(text, type = '') {
+    statusText.textContent = text;
+    statusText.className = 'status-text ' + type;
+  }
+
+  function resetReadyState() {
+    generatedFile = null;
+    confirmBtn.classList.remove('ready');
+    shareBtn.classList.remove('active');
+  }
+
+  themeCodeInput.addEventListener('input', () => {
+    if (generatedFile) {
+      resetReadyState();
+      setStatus('Текст изменён. Нажми галочку снова');
+    }
+  });
+
+  themeNameInput.addEventListener('input', () => {
+    if (generatedFile) {
+      resetReadyState();
+      setStatus('Название изменено. Нажми галочку снова');
+    }
+  });
+
+  pasteBtn.addEventListener('click', async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      themeCodeInput.value = text;
+      resetReadyState();
+      setStatus('Текст вставлен. Нажми галочку');
+    } catch (err) {
+      setStatus('Вставь текст вручную в поле ниже', 'error');
+    }
+  });
+
+  clearBtn.addEventListener('click', () => {
+    themeCodeInput.value = '';
+    resetReadyState();
+    setStatus('Поле очищено');
+  });
+
+  confirmBtn.addEventListener('click', () => {
+    const content = cleanTheme(themeCodeInput.value);
+    if (!content) {
+      setStatus('Сначала вставь код темы в поле!', 'error');
+      return;
+    }
+
+    let rawName = themeNameInput.value.trim() || 'custom_theme';
+    rawName = rawName.replace(/\.attheme$/i, '').replace(/[<>:"/\\|?*]+/g, '_');
+    const fullFileName = `${rawName}.attheme`;
+
+    // text/plain, чтобы Android корректно пропускал файл в меню «Поделиться»
+    const blob = new Blob([content], { type: 'application/octet-stream' });
+    generatedFile = new File([blob], fullFileName, { type: 'application/octet-stream' });
+
+    confirmBtn.classList.add('ready');
+    shareBtn.classList.add('active');
+    setStatus(`Файл ${fullFileName} готов к отправке!`, 'ok');
+  });
+
+  async function openTelegram(content) {
+    let copied = false;
+    try { await navigator.clipboard.writeText(content); copied = true; } catch (e) {}
+    const text = content.length <= 3000 ? content : generatedFile.name;
+    setStatus(copied ? 'Код скопирован, открываю Telegram…' : 'Открываю Telegram…', 'ok');
+    const url = 'https://t.me/share/url?url=' + encodeURIComponent(generatedFile.name) + '&text=' + encodeURIComponent(text);
+    if (!window.open(url, '_blank')) { window.location.href = url; }
+  }
+
+  shareBtn.addEventListener('click', async () => {
+    if (!generatedFile) return;
+
+    const inFrame = window.self !== window.top;
+    const content = cleanTheme(themeCodeInput.value);
+    let fileToShare = generatedFile;
+    if (navigator.canShare) {
+      for (const t of ['application/octet-stream', 'application/x-attheme', '', 'text/plain']) {
+        const f = new File([content], generatedFile.name, { type: t });
+        if (navigator.canShare({ files: [f] })) { fileToShare = f; break; }
+      }
+    }
+    if (navigator.share) {
+      try {
+        await navigator.share({ files: [fileToShare] });
+        setStatus('Отправлено, тип файла: ' + (fileToShare.type || 'пусто'), 'ok');
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          await openTelegram(content);
+          return;
+          setStatus('Не вышло: ' + err.name + (inFrame ? '. Страница открыта во встроенном окне, браузер блокирует отправку файлов отсюда' : '. ' + err.message), 'error');
+        }
+      }
+    } else {
+      await openTelegram(content);
+      return;
+      setStatus(inFrame ? 'Страница открыта во встроенном окне, здесь отправка файлов недоступна' : 'Этот браузер не умеет отправлять файлы (нет Web Share)', 'error');
+    }
+  });
+</script>
+
+</body>
+</html>
